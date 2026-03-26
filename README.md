@@ -4,9 +4,17 @@ Working on Cookie Clicker Mods for the browser version.
 
 ## Cosmic Bakery Mod
 
-A Cookie Clicker mod that adds **12 new upgrades**, **8 new achievements**, and a **Cosmic Events** system to the game.
+A Cookie Clicker mod that adds **3 new space-themed buildings**, **12 new upgrades**, **8 new achievements**, and a **Cosmic Events** system to the game.
 
 ### Features
+
+#### New Buildings (3)
+
+| Building | Description | Base Price |
+|---|---|---|
+| Cookie Nebula | Condenses interstellar cookie dough from vast cosmic clouds. | ~71 quintillion |
+| Galactic Bakery | A bakery the size of a galaxy, baking cookies from pure starlight. | ~85 sextillion |
+| Reality Oven | Bakes cookies by rewriting the fundamental constants of reality. | ~100 septillion |
 
 #### New Upgrades (12)
 

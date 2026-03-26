@@ -1,9 +1,10 @@
 /**
  * Cosmic Bakery Mod for Cookie Clicker
  * =====================================
- * Adds new upgrades, achievements, and cosmic events to Cookie Clicker.
+ * Adds new buildings, upgrades, achievements, and cosmic events to Cookie Clicker.
  *
  * Features:
+ *   - 3 new space-themed buildings with unique CPS mechanics
  *   - 12 new upgrades that boost buildings, clicking, and overall CPS
  *   - 8 new achievements with unique unlock conditions
  *   - Cosmic Events: periodic bonus cookie bursts
@@ -49,8 +50,85 @@ Game.registerMod('CosmicBakery', {
     function addAchievement(name, desc, icon) {
       var ach = new Game.Achievement(name, desc, icon);
       ach.order = 40000 + Game.AchievementsN;
+      // Set ddesc so the tooltip renders the description correctly.
+      // Cookie Clicker's LocalizeUpgradesAndAchievs sets ddesc for vanilla
+      // items but doesn't re-run for mod-added achievements.
+      var plainDesc = desc.replace(/<q>.*/, '');
+      var quoteMatch = desc.match(/<q>(.*?)<\/q>/i);
+      ach.ddesc = plainDesc;
+      if (quoteMatch) ach.ddesc += '<q>' + quoteMatch[1] + '</q>';
       return ach;
     }
+
+    // ====================================================================
+    //  NEW BUILDINGS  (3 space-themed buildings)
+    // ====================================================================
+
+    // --- Cookie Nebula ---------------------------------------------------
+    new Game.Object(
+      'Cookie nebula',
+      'cookie nebula|cookie nebulae|condensed|' +
+        '[X] more light-year|[X] more light-years',
+      'Condenses interstellar cookie dough from vast cosmic clouds.',
+      21,  // icon row (Idleverse-area icon)
+      21,  // icon column
+      {base: 'prism', xV: 8, yV: 8, w: 64, rows: 1, x: 0, y: 0},
+      7.1e19,  // base price (~71 quintillion)
+      function (me) {
+        var mult = 1;
+        mult *= Game.GetTieredCpsMult(me);
+        mult *= Game.magicCpS(me.name);
+        return me.baseCps * mult;
+      },
+      function () {
+        Game.UnlockTiered(this);
+      }
+    );
+    Game.last.locked = 0; // unlock immediately so players can see it
+
+    // --- Galactic Bakery -------------------------------------------------
+    new Game.Object(
+      'Galactic bakery',
+      'galactic bakery|galactic bakeries|baked cosmically|' +
+        '[X] more galaxy|[X] more galaxies',
+      'A bakery the size of a galaxy, baking cookies from pure starlight.',
+      22,
+      22,
+      {base: 'chancemaker', xV: 8, yV: 8, w: 64, rows: 1, x: 0, y: 0},
+      8.5e22, // base price (~85 sextillion)
+      function (me) {
+        var mult = 1;
+        mult *= Game.GetTieredCpsMult(me);
+        mult *= Game.magicCpS(me.name);
+        return me.baseCps * mult;
+      },
+      function () {
+        Game.UnlockTiered(this);
+      }
+    );
+    Game.last.locked = 0;
+
+    // --- Reality Oven ----------------------------------------------------
+    new Game.Object(
+      'Reality oven',
+      'reality oven|reality ovens|reality-baked|' +
+        '[X] extra dimension|[X] extra dimensions',
+      'Bakes cookies by rewriting the fundamental constants of reality.',
+      23,
+      23,
+      {base: 'fractalEngine', xV: 8, yV: 8, w: 64, rows: 1, x: 0, y: 0},
+      1e26,  // base price (~100 septillion)
+      function (me) {
+        var mult = 1;
+        mult *= Game.GetTieredCpsMult(me);
+        mult *= Game.magicCpS(me.name);
+        return me.baseCps * mult;
+      },
+      function () {
+        Game.UnlockTiered(this);
+      }
+    );
+    Game.last.locked = 0;
 
     // ====================================================================
     //  NEW UPGRADES  (12 total)
@@ -383,7 +461,7 @@ Game.registerMod('CosmicBakery', {
     // Log load confirmation
     Game.Notify(
       'Cosmic Bakery loaded!',
-      '12 upgrades, 8 achievements, and Cosmic Events are now active. Happy baking!',
+      '3 buildings, 12 upgrades, 8 achievements, and Cosmic Events are now active. Happy baking!',
       [29, 7],
       8
     );
